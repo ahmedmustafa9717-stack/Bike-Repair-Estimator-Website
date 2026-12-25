@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f9f6ee" />
+    <meta name="theme-color" content="#faf7f2" />
     <meta
       name="description"
       content="Check bike repair prices, see when your bike will be ready, and plan a morning drop-off at Halsted Cycles in Lincoln Park, Chicago."
@@ -22,6 +22,16 @@
   </head>
   <body id="top">
     <a class="skip" href="#repairs">Skip to repairs</a>
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+      <defs>
+        <filter id="amber-ink" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values=".85 .15 0 0 0
+                                               .41 .59 0 0 0
+                                               0 0 1 0 0
+                                               0 0 0 1 0" />
+        </filter>
+      </defs>
+    </svg>
     <header>
       <div class="wrap bar">
         <a class="logo" href="#top" aria-label="Halsted Cycles home"
@@ -63,7 +73,7 @@
             <img
               src="chicago.webp"
               fetchpriority="high"
-              alt="Vintage road bike in front of the Chicago skyline and an orange sun"
+              alt="Vintage road bike in front of the Chicago skyline and an amber sun"
               width="1512"
               height="540"
             />

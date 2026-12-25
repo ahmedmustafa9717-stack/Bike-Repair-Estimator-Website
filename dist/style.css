@@ -10,10 +10,10 @@
   font-display: swap;
 }
 :root {
-  --ink: #20211e;
-  --orange: #f45520;
-  --paper: #f9f6ee;
-  --line: #d6d3ca;
+  --ink: #1c1917;
+  --orange: #f59e0b;
+  --paper: #faf7f2;
+  --line: #d6d3d1;
   --soft: #5c5e58;
 }
 * {
@@ -188,7 +188,7 @@ nav a[aria-current]:after {
 nav a:hover,
 #help:hover,
 .info a:hover {
-  color: #ab350d;
+  color: #92400e;
 }
 .shop {
   gap: 26px;
@@ -203,8 +203,8 @@ nav a:hover,
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #a44721;
-  box-shadow: 0 0 0 4px #fbe6da;
+  background: #d97706;
+  box-shadow: 0 0 0 4px #fff7e5;
 }
 .status.open:before {
   background: #248450;
@@ -226,7 +226,7 @@ nav a:hover,
 .hero {
   isolation: isolate;
   background: var(--paper);
-  border-bottom: 1px solid #c9c6bd;
+  border-bottom: 1px solid #d6d3d1;
 }
 .poster {
   display: flex;
@@ -241,7 +241,7 @@ nav a:hover,
   height: auto;
   z-index: -1;
   mix-blend-mode: multiply;
-  filter: brightness(1.12) saturate(1.1);
+  filter: url(#amber-ink) brightness(1.12);
 }
 .intro {
   padding: 32px 0 36px;
@@ -258,7 +258,7 @@ nav a:hover,
     700 1.44rem/1 Arial,
     sans-serif;
   letter-spacing: 2px;
-  color: #ed4815;
+  color: #d97706;
 }
 h1 {
   font-size: clamp(3.1rem, 5.77vw, 4.72rem);
@@ -299,7 +299,7 @@ h2 {
   min-height: 38px;
 }
 #help i:first-child {
-  color: #ce4115;
+  color: #d97706;
   font-size: 1.02rem;
 }
 #help i:last-child {
@@ -313,7 +313,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 10px;
   margin-bottom: 16px;
-  background: #f1eee4;
+  background: #f3f0ec;
   font-size: 0.92rem;
 }
 #issues {
@@ -331,7 +331,7 @@ h2 {
   font-weight: 580;
 }
 #issues button:hover {
-  border-color: var(--orange);
+  border-color: #d97706;
 }
 #matched:not(:empty) {
   margin-top: 12px;
@@ -347,7 +347,7 @@ h2 {
   text-align: left;
   padding: 16px 20px 17px;
   border-radius: 12px;
-  border: 1.5px solid #d2cfc6;
+  border: 1.5px solid #d6d3d1;
   background: #fffefa;
   display: flex;
   flex-direction: column;
@@ -386,19 +386,19 @@ h2 {
   stroke-width: 2.4;
 }
 .card[aria-pressed="true"] {
-  border-color: var(--orange);
-  box-shadow: inset 0 0 0 1px var(--orange);
-  background: #fff1e5;
+  border-color: #d97706;
+  box-shadow: inset 0 0 0 1px #d97706;
+  background: #fff7e5;
 }
 .card[aria-pressed="true"] .action {
   background: var(--orange);
-  border-color: var(--orange);
-  color: #181813;
+  border-color: #d97706;
+  color: #1c1917;
 }
 @media (hover: hover) {
   .card:hover,
   .card:hover .action {
-    border-color: var(--orange);
+    border-color: #d97706;
   }
 }
 .detail {
@@ -420,7 +420,7 @@ h2 {
   line-height: 1.2;
 }
 [data-id="brakes"] .timing {
-  color: #a1410a;
+  color: #92400e;
   font-weight: 600;
 }
 .bundle {
@@ -431,13 +431,13 @@ h2 {
   letter-spacing: -0.02em;
 }
 .bundle i {
-  color: #c94115;
+  color: #d97706;
   font-size: 1.07rem;
   margin-top: 1px;
 }
 #quote {
-  background: #20211f;
-  color: #fffdf6;
+  background: #1c1917;
+  color: #faf7f2;
   border-radius: 15px;
   padding: 25px 26px 26px;
   box-shadow: 0 5px 12px #30282013;
@@ -452,7 +452,7 @@ h2 {
   min-height: 36px;
 }
 #reset:hover {
-  color: #ff9469;
+  color: #fcd34d;
 }
 .fields {
   display: grid;
@@ -466,7 +466,7 @@ h2 {
 }
 .fields label > span:first-child:not(.select) {
   font-weight: 400;
-  color: #d5d4cd;
+  color: #d6d3d1;
 }
 .select {
   position: relative;
@@ -490,7 +490,7 @@ select {
   appearance: none;
   width: 100%;
   height: 47px;
-  background: #fffdf8;
+  background: #faf7f2;
   border: 0;
   padding: 0 25px 0 36px;
   font-size: 0.9rem;
@@ -502,13 +502,13 @@ select {
 }
 .priority {
   font-size: 0.855rem;
-  color: #dbdcd6;
+  color: #d6d3d1;
   margin-top: 12px;
   gap: 6px;
   letter-spacing: -0.018em;
 }
 .priority i {
-  color: #ff723f;
+  color: #f59e0b;
 }
 #bill {
   border-top: 1px solid #4b4b47;
@@ -521,13 +521,13 @@ select {
   font-size: 0.94rem;
 }
 #bill p {
-  color: #c9c9c2;
+  color: #d6d3d1;
 }
 #bill .saving,
 #adjusted,
 #warning,
 #notes {
-  color: #ffb58f;
+  color: #fcd34d;
 }
 #adjusted:not(:empty),
 #warning:not(:empty),
@@ -558,7 +558,7 @@ select {
 }
 #total {
   font-size: 2.65rem;
-  color: #ff713e;
+  color: #f59e0b;
 }
 .due {
   margin-top: 17px;
@@ -570,7 +570,7 @@ select {
   gap: 6px;
 }
 .due i {
-  color: #ff7949;
+  color: #f59e0b;
 }
 .due b {
   font-weight: 550;
@@ -592,14 +592,14 @@ input {
   width: 19px;
   height: 19px;
   margin: 0;
-  accent-color: #ef5421;
+  accent-color: #d97706;
   flex: none;
 }
 .primary {
   display: flex;
   width: 100%;
-  background: #ff672f;
-  color: #181914;
+  background: #f59e0b;
+  color: #1c1917;
   font-weight: 750;
   letter-spacing: -0.015em;
   border-radius: 8px;
@@ -608,7 +608,7 @@ input {
   padding: 10px;
 }
 .primary:hover {
-  background: #ff8555;
+  background: #fcd34d;
 }
 .primary i {
   font-size: 1.12rem;
@@ -617,9 +617,9 @@ input {
   display: none;
 }
 #visit {
-  border-top: 1px solid #d4d0c6;
+  border-top: 1px solid #d6d3d1;
   padding: 46px 0 56px;
-  background: #f1eee5;
+  background: #f3f0ec;
 }
 .guidehead {
   margin-bottom: 26px;
@@ -679,7 +679,7 @@ address {
   overflow-wrap: anywhere;
 }
 .info a i {
-  color: #bf4215;
+  color: #d97706;
 }
 .info .map {
   margin-bottom: 10px;
@@ -963,7 +963,7 @@ dialog .primary {
     font-size: 1.35rem;
   }
   .mini b {
-    background: #ff7037;
+    background: #f59e0b;
     padding: 11px 13px;
     color: var(--ink);
     border-radius: 6px;
