@@ -523,7 +523,9 @@ select {
 #bill p {
   color: #d6d3d1;
 }
-#bill .saving,
+#bill .saving {
+  color: #ff807a;
+}
 #adjusted,
 #warning,
 #notes {
