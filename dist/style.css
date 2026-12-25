@@ -1190,3 +1190,29 @@ dialog .primary {
     padding: 12px;
   }
 }
+
+/* Draw the checklist disclosure without a platform-specific glyph. */
+.hours summary {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  list-style: none;
+}
+.hours summary::-webkit-details-marker {
+  display: none;
+}
+.hours summary::marker {
+  content: "";
+}
+.hours summary::before {
+  content: "";
+  flex: none;
+  width: 0.48em;
+  height: 0.48em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.hours details[open] > summary::before {
+  transform: translateY(-0.1em) rotate(45deg);
+}
