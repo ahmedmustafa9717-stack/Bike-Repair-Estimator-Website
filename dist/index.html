@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f9f6ee" />
+    <meta
+      name="description"
+      content="Check bike repair prices, see when your bike will be ready, and plan a morning drop-off at Halsted Cycles in Lincoln Park, Chicago."
+    />
+    <title>Repair Estimator | Halsted Cycles</title>
+    <link rel="icon" href="bike.svg" />
+    <link
+      rel="preload"
+      href="anton.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#repairs">Skip to repairs</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#top" aria-label="Halsted Cycles home"
+          ><img src="bike.svg" width="61" height="41" alt="" /><span
+            >HALSTED CYCLES</span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a href="#estimator" aria-current="location">Repair estimator</a
+          ><a href="#visit">Drop-off guide</a>
+        </nav>
+        <div class="shop">
+          <span class="status"></span
+          ><a
+            class="directions"
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=2150+N+Halsted+St,+Chicago,+IL+60614"
+            target="_blank"
+            rel="noopener"
+            ><i data-icon="pin"></i>Get directions</a
+          >
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="estimator" aria-labelledby="title">
+        <div class="hero">
+          <div class="wrap poster">
+            <div class="intro">
+              <div class="eyebrow">
+                <span class="stars" aria-hidden="true">✶✶✶✶</span> Lincoln Park,
+                Chicago
+              </div>
+              <h1 id="title">Repair estimator<span>.</span></h1>
+              <p>
+                Pick your repairs. See the cost and when your bike will be
+                ready.
+              </p>
+            </div>
+            <img
+              src="chicago.webp"
+              fetchpriority="high"
+              alt="Vintage road bike in front of the Chicago skyline and an orange sun"
+              width="1512"
+              height="540"
+            />
+          </div>
+        </div>
+        <div class="wrap workspace">
+          <section id="repairs" aria-labelledby="pick">
+            <div class="row section-head">
+              <h2 id="pick">Choose your repairs</h2>
+              <button id="help" aria-controls="symptoms" aria-expanded="false">
+                <i data-icon="help"></i>Not sure what's wrong?<i
+                  data-icon="chevron"
+                ></i>
+              </button>
+            </div>
+            <div id="symptoms" hidden>
+              <p>Tap a problem to add the suggested repair.</p>
+              <div id="issues"></div>
+              <p id="matched" role="status"></p>
+            </div>
+            <div id="cards"></div>
+            <div class="bundle">
+              <i data-icon="tag"></i>
+              <p>
+                <b>Save $10</b> when you pair a standard tune-up with brake pad
+                or chain replacement.
+              </p>
+            </div>
+          </section>
+          <aside id="quote" aria-labelledby="your-estimate" tabindex="-1">
+            <div class="row quote-head">
+              <h2 id="your-estimate">Your estimate</h2>
+              <button id="reset"><i data-icon="reset"></i>Reset</button>
+            </div>
+            <div class="fields">
+              <label
+                >Drop-off day<span class="select"
+                  ><i data-icon="calendar"></i
+                  ><select id="day"></select
+                  ><i data-icon="chevron"></i></span
+              ></label>
+              <label
+                >Time <span>(CT)</span
+                ><span class="select"
+                  ><i data-icon="clock"></i
+                  ><select id="time"></select
+                  ><i data-icon="chevron"></i></span
+              ></label>
+            </div>
+            <p class="priority">
+              <i data-icon="bolt"></i>Weekday priority drop-off · 8–9:30 AM
+            </p>
+            <p id="adjusted" role="status"></p>
+            <div id="bill"></div>
+            <div class="totals">
+              <div class="row">
+                <span>Estimated total</span><strong id="total">$0</strong>
+              </div>
+              <div class="row due">
+                <span><i data-icon="clock"></i>Ready by</span
+                ><b id="pickup">Select a repair</b>
+              </div>
+              <div id="notes"></div>
+              <label id="preview" hidden
+                ><input type="checkbox" id="order" role="switch" /> Preview
+                out-of-stock brake pads</label
+              >
+            </div>
+            <button class="primary" id="pass" aria-haspopup="dialog">
+              <i data-icon="ticket"></i>Create drop-off pass
+            </button>
+            <p id="warning" role="alert"></p>
+          </aside>
+          <div
+            class="sr"
+            aria-live="polite"
+            aria-atomic="true"
+            id="announcement"
+          ></div>
+        </div>
+      </section>
+      <section id="visit" aria-labelledby="guide">
+        <div class="wrap">
+          <div class="row guidehead">
+            <h2 id="guide">Drop-off guide</h2>
+            <span class="status"></span>
+          </div>
+          <div class="guide-grid">
+            <div class="gallery">
+              <img
+                loading="lazy"
+                id="photo"
+                src="halsted-dropoff.webp"
+                width="1080"
+                height="720"
+                alt="Halsted Cycles brick storefront, side door and sidewalk bike rack on North Halsted Street"
+              />
+              <div role="group" aria-label="Shop photos">
+                <button
+                  aria-pressed="true"
+                  data-photo="dropoff"
+                  data-description="Halsted Cycles brick storefront, side door and sidewalk bike rack on North Halsted Street"
+                >
+                  Storefront
+                </button>
+                <button
+                  aria-pressed="false"
+                  data-photo="hero"
+                  data-description="Silver commuter bike on a repair stand beside the sunlit shop window"
+                >
+                  Inside
+                </button>
+                <button
+                  aria-pressed="false"
+                  data-photo="workbench"
+                  data-description="Wrenches on a pegboard over the wooden repair bench beside a raised bike"
+                >
+                  Workbench
+                </button>
+              </div>
+            </div>
+            <div class="info">
+              <h3>Use the side door</h3>
+              <p>
+                Bring your bike to the side-door counter during shop hours. Tag
+                it there and leave the lock key if needed.
+              </p>
+              <address>2150 N Halsted St<br />Chicago, IL 60614</address>
+              <a
+                class="map"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=2150+N+Halsted+St,+Chicago,+IL+60614"
+                target="_blank"
+                rel="noopener"
+                ><i data-icon="pin"></i>Google Maps directions</a
+              >
+              <a href="tel:+13125550148"
+                ><i data-icon="phone"></i>(312) 555-0148</a
+              >
+              <a href="mailto:service@halsted-cycles.example"
+                ><i data-icon="mail"></i>service@halsted-cycles.example</a
+              >
+            </div>
+            <div class="hours">
+              <h3>Shop hours <small>Chicago time</small></h3>
+              <dl>
+                <div class="row">
+                  <dt>Mon–Fri</dt>
+                  <dd>8 AM – 6 PM</dd>
+                </div>
+                <div class="row">
+                  <dt>Saturday</dt>
+                  <dd>9 AM – 4 PM</dd>
+                </div>
+                <div class="row">
+                  <dt>Sunday</dt>
+                  <dd>Closed</dd>
+                </div>
+              </dl>
+              <p><b>Commuter priority</b><br />Weekdays from 8 to 9:30 AM.</p>
+              <details open>
+                <summary>Before you drop off</summary>
+                <label><input type="checkbox" />Remove lights and bags</label>
+                <label><input type="checkbox" />Bring your lock key</label>
+                <label><input type="checkbox" />Note any shifting issues</label>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <img
+          loading="lazy"
+          src="halsted-mark.svg"
+          width="214"
+          height="48"
+          alt="Halsted Cycles, Lincoln Park, Chicago"
+        /><span>Fictional shop · Estimates only</span
+        ><a href="#top">Back to top</a>
+      </div>
+    </footer>
+    <a href="#quote" class="mini" hidden
+      ><span><strong id="miniTotal"></strong><span id="miniTime"></span></span
+      ><b>View estimate</b></a
+    >
+    <dialog aria-labelledby="pass-title">
+      <div class="row">
+        <span class="eyebrow">Halsted Cycles</span
+        ><button id="close" aria-label="Close pass">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <h2 id="pass-title">Drop-off pass</h2>
+      <div id="pass-text"></div>
+      <button class="primary" id="copy">
+        <i data-icon="copy"></i>Copy pass
+      </button>
+      <div id="copyStatus" role="status"></div>
+    </dialog>
+  </body>
+</html>
