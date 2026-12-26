@@ -259,7 +259,7 @@ nav a:hover,
     sans-serif;
   letter-spacing: 2px;
   color: #fff;
-  -webkit-text-stroke: 1px #000;
+  -webkit-text-stroke: 0.5px #000;
 }
 h1 {
   font-size: clamp(3.1rem, 5.77vw, 4.72rem);
