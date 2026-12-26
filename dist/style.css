@@ -269,6 +269,7 @@ h1 span {
   color: var(--orange);
 }
 .intro p {
+  text-wrap: balance;
   font-size: 1.05rem;
   letter-spacing: -0.024em;
 }
@@ -782,7 +783,7 @@ dialog .primary {
     padding-left: 20px;
   }
   .intro p {
-    max-width: 420px;
+    max-width: min(420px, 40vw);
   }
   .card {
     padding: 15px;
@@ -1003,7 +1004,6 @@ dialog .primary {
   .intro p {
     max-width: 100%;
     font-size: 0.96rem;
-    text-wrap: balance;
   }
   .poster img {
     display: block;
