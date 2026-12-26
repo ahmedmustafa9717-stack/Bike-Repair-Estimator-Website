@@ -1,6 +1,7 @@
 import {
   repairs,
   estimate,
+  price,
   slots,
   nowCT,
   isOpen,
@@ -15,7 +16,7 @@ const selected = new Set();
 const day = $("#day"),
   time = $("#time"),
   order = $("#order"),
-  dialog = $("dialog");
+  dialog = $("#pass-dialog");
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
   weekday: "short",
@@ -317,3 +318,280 @@ document.addEventListener("visibilitychange", () => {
 });
 refresh(true);
 track();
+
+// Each example uses the same catalog, discount and time rules as a manual estimate.
+function loadRepairs(ids) {
+  selected.clear();
+  ids.forEach((id) => selected.add(id));
+  order.checked = false;
+  $("#matched").textContent = "";
+  if (!$("#symptoms").hidden) $("#help").click();
+  refresh();
+  $("#quote").focus({ preventScroll: true });
+  $("#quote").scrollIntoView({ block: "start" });
+}
+const examples = [
+  [
+    "Flat on the way to work",
+    "Your tire went flat overnight. Allow about two hours for the repair.",
+    ["flat"],
+  ],
+  [
+    "Spring tune-up & brakes",
+    "Your bike is due for a tune-up and the brake pads are worn. The bundle saves $10.",
+    ["tune", "brakes"],
+  ],
+  [
+    "Worn chain & dirty gears",
+    "The chain needs replacing and the gears are caked with grime. Allow one business day.",
+    ["chain", "clean"],
+  ],
+];
+for (const [title, description, ids] of examples) {
+  const { items, total, savings } = price(new Set(ids));
+  const card = document.createElement("article");
+  card.innerHTML =
+    art(ids[0]) +
+    "<h3>" +
+    title +
+    "</h3><p>" +
+    description +
+    "</p><dl>" +
+    items
+      .map(
+        (r) =>
+          '<div class="row"><dt>' +
+          r.name +
+          "</dt><dd>" +
+          money(r.price) +
+          "</dd></div>",
+      )
+      .join("") +
+    (savings
+      ? '<div class="row discount"><dt>Tune-up bundle</dt><dd>−' +
+        money(savings) +
+        "</dd></div>"
+      : "") +
+    '<div class="row subtotal"><dt>Estimated total</dt><dd>' +
+    money(total) +
+    "</dd></div></dl><button>Use this estimate</button>";
+  const use = card.querySelector("button");
+  use.setAttribute("aria-label", "Use this estimate for " + title);
+  use.onclick = () => loadRepairs(ids);
+  $("#examples").append(card);
+}
+
+// The estimator stays available even if the account service is offline.
+const account = $("#account"),
+  actions = $("#account-actions"),
+  message = $("#account-message");
+const hosted = location.hostname.endsWith(".chatgpt.site");
+const endpoint = hosted ? "/api/rider" : "/.netlify/functions/rider";
+let rider = null,
+  pending = false;
+function updateAccount(data) {
+  rider = data?.signedIn ? data : null;
+  $("#signin").hidden = $("#signup").hidden = !!rider;
+  $("#profile").hidden = !rider;
+}
+async function api(action, body = {}) {
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, ...body }),
+    cache: "no-store",
+  });
+  if (res.status === 401) updateAccount(null);
+  if (!res.ok) throw new Error("Request failed");
+  return res.json();
+}
+async function perform(job) {
+  if (pending) return;
+  pending = true;
+  message.textContent = "Please wait…";
+  try {
+    await job();
+    if (message.textContent === "Please wait…") message.textContent = "";
+  } catch (err) {
+    message.textContent =
+      err.name === "NotAllowedError"
+        ? "Passkey request canceled. You can try again."
+        : "Could not complete this request. Please try again or continue as a guest.";
+    if (!rider && !$("#profile").hidden) updateAccount(null);
+  } finally {
+    pending = false;
+  }
+}
+function actionButton(text, job, style = "primary") {
+  const b = document.createElement("button");
+  b.className = style;
+  b.textContent = text;
+  b.onclick = () => perform(job);
+  actions.append(b);
+}
+function authLink(text, path, mode) {
+  const a = document.createElement("a");
+  a.textContent = text;
+  a.className = mode === "logout" ? "secondary" : "primary";
+  a.href =
+    path +
+    "?return_to=" +
+    encodeURIComponent(mode === "logout" ? "/" : "/?rider=" + mode);
+  a.target = "_top";
+  a.onclick = () => {
+    if (mode === "logout") return;
+    try {
+      sessionStorage.setItem(
+        "rider-draft",
+        JSON.stringify({
+          ids: [...selected],
+          date: day.value,
+          time: time.value,
+          ordered: order.checked,
+        }),
+      );
+    } catch {}
+  };
+  actions.append(a);
+}
+async function passkey(mode) {
+  const registering = mode === "create";
+  if (
+    !window.PublicKeyCredential?.parseCreationOptionsFromJSON ||
+    !window.PublicKeyCredential?.parseRequestOptionsFromJSON ||
+    !PublicKeyCredential.prototype.toJSON
+  ) {
+    message.textContent =
+      "Use a current passkey-enabled browser and open this site in its own tab.";
+    return;
+  }
+  const options = await api(mode);
+  const credential = registering
+    ? await navigator.credentials.create({
+        publicKey: PublicKeyCredential.parseCreationOptionsFromJSON(options),
+      })
+    : await navigator.credentials.get({
+        publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(options),
+      });
+  updateAccount(await api("verify", { credential: credential.toJSON() }));
+  showAccount();
+}
+function showAccount(mode = "signin") {
+  const create = mode === "create";
+  $("#account-title").textContent = rider
+    ? "My account"
+    : create
+      ? "Create account"
+      : "Sign in";
+  const info = $("#account-info");
+  actions.replaceChildren();
+  message.textContent = "";
+  if (!rider) {
+    info.textContent =
+      "Save your repair list and reopen it on your next visit. You can always get an estimate as a guest.";
+    if (hosted) {
+      info.textContent += " Your first sign-in creates a rider profile.";
+      authLink("Continue with ChatGPT", "/signin-with-chatgpt", mode);
+    } else {
+      info.textContent += create
+        ? " Create a passkey with your device or password manager. Keep it to sign in again."
+        : " Use the passkey you created on this site.";
+      actionButton(create ? "Create a passkey" : "Sign in with passkey", () =>
+        passkey(mode),
+      );
+    }
+    actionButton(
+      create ? "Already have an account? Sign in" : "Create account",
+      () => showAccount(create ? "signin" : "create"),
+      "secondary",
+    );
+  } else {
+    const saved = price(new Set(rider.ids));
+    info.textContent = saved.items.length
+      ? "Saved repairs · " +
+        money(saved.total) +
+        " — " +
+        saved.items.map((r) => r.name).join(", ")
+      : "Choose repairs, then save them here for your next visit.";
+    if (saved.items.length)
+      actionButton("Load saved repairs", () => {
+        account.close();
+        loadRepairs(rider.ids);
+      });
+    if (selected.size)
+      actionButton(
+        (saved.items.length ? "Replace saved list" : "Save current repairs") +
+          " · " +
+          money(price(selected).total),
+        async () => {
+          updateAccount(await api("save", { ids: [...selected] }));
+          showAccount();
+          message.textContent =
+            "Repairs saved. Pickup times update when you reload the list.";
+        },
+        saved.items.length ? "secondary" : "primary",
+      );
+    if (saved.items.length)
+      actionButton(
+        "Clear saved list",
+        async () => {
+          updateAccount(await api("save", { ids: [] }));
+          showAccount();
+          message.textContent = "Saved list cleared.";
+        },
+        "secondary",
+      );
+    if (hosted) authLink("Sign out", "/signout-with-chatgpt", "logout");
+    else
+      actionButton(
+        "Sign out",
+        async () => {
+          await api("logout");
+          updateAccount(null);
+          account.close();
+        },
+        "secondary",
+      );
+  }
+  if (!account.open) account.showModal();
+}
+$("#signin").onclick = () => showAccount();
+$("#signup").onclick = () => showAccount("create");
+$("#profile").onclick = () => showAccount();
+$("#close-account").onclick = () => account.close();
+async function initAccount() {
+  const returned = hosted && new URLSearchParams(location.search).has("rider");
+  if (returned) {
+    history.replaceState(null, "", "/");
+    try {
+      const draft = JSON.parse(sessionStorage.getItem("rider-draft"));
+      sessionStorage.removeItem("rider-draft");
+      if (draft) {
+        repairs
+          .filter((r) => draft.ids.includes(r.id))
+          .forEach((r) => selected.add(r.id));
+        day.value = draft.date;
+        refresh();
+        if (
+          day.value === draft.date &&
+          [...time.options].some((o) => o.value === draft.time)
+        )
+          time.value = draft.time;
+        order.checked = selected.has("brakes") && draft.ordered;
+        render();
+      }
+    } catch {}
+  }
+  try {
+    const data = await api("me");
+    if (!pending) updateAccount(data);
+    if (returned && rider) showAccount();
+  } catch {
+    if (returned) {
+      showAccount();
+      message.textContent =
+        "Your account could not be loaded. Please try again.";
+    }
+  }
+}
+initAccount();

@@ -253,14 +253,6 @@ nav a:hover,
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
-.stars {
-  font:
-    700 1.44rem/1 Arial,
-    sans-serif;
-  letter-spacing: 2px;
-  color: #fff;
-  -webkit-text-stroke: 0.5px #000;
-}
 h1 {
   font-size: clamp(3.1rem, 5.77vw, 4.72rem);
   margin: 12px 0 15px;
@@ -920,9 +912,6 @@ dialog .primary {
   .eyebrow {
     font-size: 0.735rem;
   }
-  .stars {
-    font-size: 1.16rem;
-  }
   .workspace {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -1224,4 +1213,266 @@ dialog .primary {
 }
 .hours details[open] > summary::before {
   transform: translateY(-0.1em) rotate(45deg);
+}
+
+.intro .eyebrow {
+  margin-bottom: 12px;
+}
+.intro h1 {
+  margin-top: 0;
+}
+.accounts {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+.accounts button,
+#examples button,
+#account-actions button,
+#account-actions a {
+  font-size: 0.925rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  min-height: 42px;
+  border-radius: 8px;
+}
+#signup,
+#profile {
+  background: var(--orange);
+  padding: 0 15px;
+}
+#signup:hover,
+#profile:hover {
+  background: #fbbf24;
+}
+#signin:hover {
+  text-decoration: underline;
+}
+.bar {
+  gap: 20px;
+}
+.shop {
+  gap: 18px;
+}
+.shop .status {
+  padding-left: 20px;
+}
+.comparisons {
+  border-top: 1px solid var(--line);
+  padding: 40px 0 52px;
+}
+.comparisons > p {
+  margin: 10px 0 22px;
+  color: var(--soft);
+}
+#examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#examples article {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fffefa;
+  padding: 22px;
+}
+#examples .art {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 15px;
+}
+#examples p {
+  color: var(--soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+#examples dl {
+  margin: auto 0 10px;
+  font-size: 0.93rem;
+}
+.discount {
+  color: #aa3026;
+}
+.subtotal {
+  border-top: 1px dashed #b5afa7;
+  margin-top: 14px;
+  padding-top: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+#examples button,
+#account-actions .secondary {
+  border: 1px solid #bdb8b0;
+  padding: 9px;
+  background: transparent;
+}
+#examples button:hover,
+#account-actions .secondary:hover {
+  border-color: #d97706;
+  background: #fff7e5;
+}
+#close-account {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+#account p:not(:empty) {
+  margin: 14px 0 0;
+  overflow-wrap: anywhere;
+}
+#account-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+#account-actions .primary {
+  margin: 0;
+}
+#account-actions a {
+  text-decoration: none;
+  text-align: center;
+}
+#account-actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+#account-message {
+  font-size: 0.93rem;
+  color: #85410a;
+}
+@media (max-width: 1210px) {
+  .bar {
+    gap: 14px;
+  }
+  .bar nav,
+  .accounts,
+  .shop {
+    gap: 14px;
+  }
+  .shop .status {
+    border: 0;
+    padding-left: 0;
+  }
+  .directions {
+    padding: 10px;
+  }
+  .logo {
+    font-size: 1.5rem;
+  }
+  .logo img {
+    width: 48px;
+  }
+}
+@media (max-width: 1100px) {
+  .shop .directions {
+    display: none;
+  }
+  #examples {
+    gap: 12px;
+  }
+  #examples article {
+    padding: 16px;
+  }
+}
+@media (max-width: 960px) {
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 8px;
+    padding: 12px 0 8px;
+  }
+  .bar .shop {
+    justify-self: end;
+  }
+  .bar nav {
+    order: 0;
+    justify-content: start;
+    width: auto;
+    margin: 0;
+  }
+  .accounts {
+    justify-self: end;
+  }
+  #examples {
+    grid-template-columns: 1fr;
+  }
+  #examples article {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 6px 12px;
+    align-items: center;
+  }
+  #examples article > * {
+    grid-column: 1/-1;
+  }
+  #examples article .art {
+    grid-column: 1;
+    margin: 0;
+  }
+  #examples article h3 {
+    grid-column: 2;
+    margin: 0;
+  }
+  #examples p {
+    margin: 4px 0 8px;
+  }
+  #examples dl {
+    margin: 0;
+  }
+}
+@media (max-width: 580px) {
+  .bar {
+    grid-template-columns: auto 1fr;
+  }
+  .bar .shop {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .bar .logo {
+    grid-column: 1/-1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .bar nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .bar nav a:first-child {
+    display: none;
+  }
+  .accounts {
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 12px;
+  }
+  .accounts button,
+  .bar nav a {
+    font-size: 0.875rem;
+  }
+  #signup,
+  #profile {
+    padding: 0 10px;
+  }
+  .comparisons {
+    padding: 30px 0;
+  }
+}
+@media (max-width: 360px) {
+  .accounts {
+    gap: 7px;
+  }
+  .accounts button,
+  .bar nav a {
+    font-size: 0.81rem;
+  }
+  #signup,
+  #profile {
+    padding: 0 6px;
+  }
 }
