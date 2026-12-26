@@ -115,7 +115,7 @@ nav,
 .due > span,
 #reset,
 .info a,
-details label,
+.drop-list li,
 #preview,
 .mini {
   display: flex;
@@ -710,8 +710,16 @@ summary {
   font-size: 1.07rem;
   margin-bottom: 6px;
 }
-details label {
-  cursor: pointer;
+.drop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.drop-list svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.drop-list li {
   min-height: 33px;
   font-size: 0.94rem;
 }
@@ -1099,7 +1107,7 @@ dialog .primary {
     min-height: 41px;
   }
   .info a,
-  details label {
+  .drop-list li {
     min-height: 42px;
   }
   footer .row {
