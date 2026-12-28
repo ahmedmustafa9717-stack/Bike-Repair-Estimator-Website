@@ -42,24 +42,76 @@
             >HALSTED CYCLES</span
           ></a
         >
-        <nav aria-label="Main">
-          <a href="#estimator" aria-current="location">Repair estimator</a
-          ><a href="#visit">Drop-off guide</a>
-        </nav>
-        <div class="shop">
-          <span class="status"></span
-          ><a
-            class="directions"
-            href="https://www.google.com/maps/dir/?api=1&amp;destination=2150+N+Halsted+St,+Chicago,+IL+60614"
-            target="_blank"
-            rel="noopener"
-            ><i data-icon="pin"></i>Get directions</a
+        <span class="status"></span>
+        <button
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav account-links"
+          aria-label="Menu"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
           >
-        </div>
-        <div class="accounts">
-          <button id="signin" aria-haspopup="dialog">Sign in</button>
+            <path d="M3 5h18M3 12h18M3 19h18" />
+            <path d="m5 5 14 14M19 5 5 19" />
+          </svg>
+        </button>
+        <nav id="main-nav" aria-label="Main">
+          <a href="#estimator" aria-current="location">Repair estimator</a>
+          <a href="#visit">Drop-off guide</a>
+          <a href="#shop-photos" aria-label="Shop photos" title="Shop photos">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+            >
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4.6" />
+              <circle
+                cx="17.6"
+                cy="6.5"
+                r="1.35"
+                stroke="none"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+        </nav>
+        <div class="accounts" id="account-links">
+          <button id="signin" aria-haspopup="dialog">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="7" r="4.5" />
+              <path d="M3 21a9 8 0 0 1 18 0" /></svg
+            >Sign in
+          </button>
           <button id="signup" aria-haspopup="dialog">Create account</button>
-          <button hidden id="profile" aria-haspopup="dialog">My account</button>
+          <button hidden id="profile" aria-haspopup="dialog">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="7" r="4.5" />
+              <path d="M3 21a9 8 0 0 1 18 0" /></svg
+            >My account
+          </button>
         </div>
       </div>
     </header>
@@ -175,7 +227,7 @@
             <span class="status"></span>
           </div>
           <div class="guide-grid">
-            <div class="gallery">
+            <div class="gallery" id="shop-photos" tabindex="-1">
               <img
                 loading="lazy"
                 id="photo"

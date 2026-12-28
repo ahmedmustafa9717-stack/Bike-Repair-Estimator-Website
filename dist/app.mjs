@@ -72,6 +72,29 @@ $("#help").onclick = () => {
   panel.hidden = !panel.hidden;
   $("#help").setAttribute("aria-expanded", !panel.hidden);
 };
+const menu = $("#menu-toggle");
+const bar = $(".bar");
+function closeMenu() {
+  menu.setAttribute("aria-expanded", "false");
+}
+menu.onclick = () => {
+  menu.setAttribute(
+    "aria-expanded",
+    menu.getAttribute("aria-expanded") !== "true",
+  );
+};
+bar.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menu.focus();
+  }
+});
+document.addEventListener("click", (e) => {
+  if (!bar.contains(e.target) || e.target.closest("a")) closeMenu();
+});
+document.addEventListener("focusin", (e) => {
+  if (!bar.contains(e.target)) closeMenu();
+});
 function updateClock() {
   const open = isOpen(now);
   all(".status").forEach((s) => {
@@ -284,7 +307,7 @@ function track() {
   updateMini();
   const index =
     $("#visit").getBoundingClientRect().top < innerHeight * 0.55 ? 1 : 0;
-  all("nav a").forEach((a, i) =>
+  all('nav a[href="#estimator"], nav a[href="#visit"]').forEach((a, i) =>
     i === index
       ? a.setAttribute("aria-current", "location")
       : a.removeAttribute("aria-current"),
@@ -477,6 +500,10 @@ async function passkey(mode) {
   showAccount();
 }
 function showAccount(mode = "signin") {
+  if (menu.getAttribute("aria-expanded") === "true") {
+    menu.focus();
+    closeMenu();
+  }
   const create = mode === "create";
   $("#account-title").textContent = rider
     ? "My account"
